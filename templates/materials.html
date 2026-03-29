@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials & Resources - Vel Tech</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/attendance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-graduation-cap"></i> <span>Vel Tech High Tech</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/"><i class="fas fa-comment-dots"></i> Chatbot</a></li>
+            <li><a href="/student_view"><i class="fas fa-user-circle"></i> Profile</a></li>
+            <li><a href="/materials" class="active"><i class="fas fa-book"></i> Materials</a></li>
+        </ul>
+    </nav>
+
+    <div class="attendance-container animate-in" style="max-width: 1000px;">
+        <h1><i class="fas fa-file-pdf"></i> Study Materials & Resource Library</h1>
+        <p class="subtitle">Access notes, question papers, and assignments uploaded by instructors.</p>
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
+            <!-- Upload Panel (Hidden for normal students without auth mapping, but visible for this context) -->
+            <div style="flex: 1; min-width: 300px; background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; border: 1px solid var(--glass-border);">
+                <h3><i class="fas fa-cloud-upload-alt"></i> Upload Material (Admin)</h3>
+                
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Document Title</label>
+                    <input type="text" id="mat-title" class="form-input" placeholder="e.g. Unit 1 Machine Learning">
+                </div>
+                
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="mat-type" class="form-input">
+                        <option value="Notes">Notes / Lecture PDF</option>
+                        <option value="Question Paper">Past Question Paper</option>
+                        <option value="Assignment">Assignment Data</option>
+                        <option value="Other">Other Resource</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <input type="file" id="mat-file" class="form-input" style="padding: 10px;" required>
+                </div>
+                
+                <button onclick="uploadMaterial()" class="action-btn" id="upload-btn">
+                    <i class="fas fa-arrow-up"></i> Publish File
+                </button>
+                <div id="upload-msg" style="margin-top: 15px; font-size: 0.9rem; text-align: center; display: none;"></div>
+            </div>
+
+            <!-- Library Panel -->
+            <div style="flex: 2; min-width: 450px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                <h3><i class="fas fa-archive"></i> Digital Resource Archive</h3>
+                <div class="report-table-container" style="margin-top: 15px; max-height: 400px; overflow-y: auto;">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Document Title</th>
+                                <th>Category</th>
+                                <th>Date Added</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materials-body">
+                            <!-- Files loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = loadMaterials;
+
+        async function loadMaterials() {
+            try {
+                const tbody = document.getElementById('materials-body');
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Loading materials...</td></tr>';
+                const res = await fetch('/get_materials');
+                const data = await res.json();
+                
+                tbody.innerHTML = '';
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; opacity: 0.5;">Library is empty.</td></tr>';
+                    return;
+                }
+                
+                data.forEach(item => {
+                    let icon = "fa-file-alt";
+                    if(item.type === "Notes") icon = "fa-book";
+                    if(item.type === "Question Paper") icon = "fa-file-signature";
+                    if(item.type === "Assignment") icon = "fa-tasks";
+
+                    const tr = document.createElement('tr');
+                    tr.classList.add("animate-in");
+                    tr.innerHTML = `
+                        <td style="font-weight: 600;"><i class="fas ${icon}" style="color:var(--primary); margin-right:8px;"></i> ${item.title}</td>
+                        <td style="color: var(--secondary);">${item.type}</td>
+                        <td>${item.date}</td>
+                        <td>
+                            <a href="/static/uploads/materials/${item.filename}" download class="action-btn" style="width:auto; padding:5px 15px; font-size:0.8rem; background: #059669; text-decoration:none;">
+                                <i class="fas fa-download"></i> Save
+                            </a>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error("Fetch Materials Error:", err);
+                document.getElementById('materials-body').innerHTML = '<tr><td colspan="4" style="text-align:center; color:#f87171;">Failed to load resources.</td></tr>';
+            }
+        }
+
+        async function uploadMaterial() {
+            const title = document.getElementById('mat-title').value;
+            const type = document.getElementById('mat-type').value;
+            const fileInput = document.getElementById('mat-file');
+            const msgEl = document.getElementById('upload-msg');
+            const btn = document.getElementById('upload-btn');
+
+            if (!fileInput.files.length) {
+                msgEl.style.display = 'block';
+                msgEl.style.color = '#f87171';
+                msgEl.innerText = '❌ Please select a file to upload.';
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("title", title);
+            formData.append("type", type);
+            formData.append("file", fileInput.files[0]);
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+            try {
+                const res = await fetch('/upload_material', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                // Note: Handled /upload_material security via `app.py`. If redirecting without admin access, it returns a 302 to /login which causes JSON parse error here for non-admins.
+                if (res.redirected) {
+                     window.location.href = res.url; // Forces login page
+                     return;
+                }
+                
+                const data = await res.json();
+                if (data.success) {
+                    msgEl.style.color = '#4ade80';
+                    msgEl.innerHTML = '✅ <b>Success!</b> Material published to library.';
+                    document.getElementById('mat-title').value = '';
+                    fileInput.value = '';
+                    loadMaterials();
+                } else {
+                    msgEl.style.color = '#f87171';
+                    msgEl.innerText = '❌ ' + data.message;
+                }
+            } catch (err) {
+                msgEl.style.color = '#f87171';
+                msgEl.innerText = '❌ Session Expired. You must be an Admin.';
+            } finally {
+                msgEl.style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-arrow-up"></i> Publish File';
+                setTimeout(() => msgEl.style.display = 'none', 4000);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Academic Assistant Chatbot with Face Detection Attendance System for Vel Tech High Tech College.">
+  <title>Academic Chatbot & Attendance System</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <i class="fas fa-graduation-cap"></i> <span>Vel Tech High Tech</span>
+      <div id="live-clock" style="font-size: 0.8rem; opacity: 0.7; margin-left: 15px; font-weight: 500;"></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/" class="active"><i class="fas fa-comment-dots"></i> Chatbot</a></li>
+      <li><a href="/student_view"><i class="fas fa-user-circle"></i> Profile</a></li>
+      <li><a href="/attendance"><i class="fas fa-camera"></i> Attendance</a></li>
+      <li><a href="/materials"><i class="fas fa-book"></i> Materials</a></li>
+      <li><a href="/placement"><i class="fas fa-briefcase"></i> Placements</a></li>
+      <li><a href="/gpa"><i class="fas fa-calculator"></i> GPA</a></li>
+      <li><a href="/support"><i class="fas fa-heartbeat"></i> Support AI</a></li>
+      <li><a href="/events"><i class="fas fa-calendar-alt"></i> Events</a></li>
+      <li>
+        <button id="theme-toggle" title="Toggle Light/Dark Mode" style="background:none; border:none; color:var(--text-light); cursor:pointer; font-size:1.2rem; padding: 5px; margin-left: 10px;">
+          <i class="fas fa-moon"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').innerText = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+  <style>
+    .notice-marquee {
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      font-size: 0.9rem;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 30s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      100% {
+        transform: translate(-100%, 0);
+      }
+    }
+
+    .notice-item {
+      display: inline-block;
+      margin-right: 50px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .badge-news {
+      background: var(--primary-gradient);
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: white;
+      font-size: 0.7rem;
+      margin-right: 10px;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div class="notice-marquee" id="notice-bar" style="display: none;">
+    <div class="marquee-content" id="notice-content">
+      <!-- Logic will inject notices here -->
+    </div>
+  </div>
+
+  <div class="main-wrapper">
+
+    <!-- HEADER -->
+    <div class="header-gradient">
+      <span class="header-icon">🤖</span>
+      <span class="header-title">ACADEMIC ASSISTANT</span>
+      <div style="display: flex; gap: 10px;">
+        <button id="download-chat" title="Download Chat History"><i class="fas fa-download"></i></button>
+        <button id="clear-chat" title="Clear Chat"><i class="fas fa-trash-alt"></i></button>
+      </div>
+    </div>
+
+    <!-- ABOUT CARD -->
+    <div class="academic-helps-card">
+      <p><b>ACADEMIC ASSISTANT:</b> Your personal guide for Vel Tech High Tech College. Ask about courses, faculty,
+        placements, and more.</p>
+    </div>
+
+    <!-- CHAT SECTION -->
+    <div class="chat-section">
+
+      <!-- CHAT BOX -->
+      <div id="chat-box" class="chat-box">
+        <div class="chat-msg bot-msg animate-in">
+          💬 Hello! I'm your Academic Assistant.<br>
+          How can I help you today?
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typing-indicator" class="typing-indicator hidden">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- Suggestions Chips -->
+      <div id="suggestions-container" class="suggestions-container">
+        <!-- Suggestions will be injected here -->
+      </div>
+
+      <!-- 🔥 INPUT + SEND + VOICE -->
+      <div class="input-row">
+        <input type="text" id="user-input" class="input-box" placeholder="Ask me something..." autocomplete="off">
+
+        <button id="send-btn" class="send-btn" title="Send">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+
+        <button id="voice-btn" class="voice-btn" title="Voice Input">
+          <i class="fas fa-microphone"></i>
+        </button>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        © 2026 VEL TECH | <a href="/login" style="color:inherit; text-decoration:none;"><i class="fas fa-lock"></i> Staff Portal</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="/static/js/script.js"></script>
+</body>
+
+</html>

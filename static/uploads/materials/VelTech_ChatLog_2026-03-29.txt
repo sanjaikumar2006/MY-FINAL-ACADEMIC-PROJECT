@@ -1,0 +1,86 @@
+VEL TECH ACADEMIC ASSISTANT - CHAT LOG
+========================================
+
+[Bot]: Hello! I'm your Academic Assistant.
+How can I help you today?
+
+[You]: departments
+
+[Bot]: 🏛️ Departments include CSE, IT, ECE, EEE, Mechanical, Civil, AI & DS, MBA, MCA, Biomedical, and Science & Humanities.
+
+[You]: about CSE
+
+[Bot]: 💻 Computer Science & Engineering focuses on programming, AI, data science, and software development.
+
+[You]: PRINCIPAL
+
+[Bot]: 👨‍🏫 Principal: Dr. E. Kamalanaban, B.E., M.E., Ph.D.
+
+[You]: IOT
+
+[Bot]: 🤖 Sorry, I didn’t get that. Try asking about courses, faculty, placements, or admissions!
+
+[You]: FACULTY
+
+[Bot]: 🤖 Sorry, I didn’t get that. Try asking about courses, faculty, placements, or admissions!
+
+[You]: hi
+
+[Bot]: 👋 Hi! Welcome to VEL TECH HIGH TECH College Academic Helpdesk.
+
+[You]: i am sanjai
+
+[Bot]: 🤖 Artificial Intelligence & Data Science focuses on ML, Deep Learning, and Analytics.
+
+[You]: i am angry
+
+[Bot]: Detected Emotion: Angry 😡
+
+[You]: About College
+
+[Bot]: 🏫 VEL TECH HIGH TECH College of Engineering and Technology, Chennai – NAAC A+ accredited, affiliated to Anna University.
+
+[You]: Courses
+
+[Bot]: 🎓 UG & PG programs available: CSE, AI & DS, IT, ECE, EEE, MECH, CIVIL, MBA, MCA.
+
+[You]: Attendance Rules
+
+[Bot]: 🕒 Minimum 75% attendance is required for semester exams.
+
+[You]: About attendance.
+
+[Bot]: 🕒 Minimum 75% attendance is required for semester exams.
+
+[You]: Hostel
+
+[Bot]: 🏠 Separate hostels for boys and girls with Wi-Fi, mess, and 24/7 security.
+
+[You]: Courses
+
+[Bot]: 🎓 UG & PG programs available: CSE, AI & DS, IT, ECE, EEE, MECH, CIVIL, MBA, MCA.
+
+[You]: i need about college
+
+[Bot]: 🏫 VEL TECH HIGH TECH College of Engineering and Technology, Chennai – NAAC A+ accredited, affiliated to Anna University.
+
+[You]: i am hungry
+
+[Bot]: 🤖 Sorry, I didn’t get that. Try asking about courses, faculty, placements, or admissions!
+
+[You]: i am angry
+
+[Bot]: Detected Emotion: Angry 😡
+
+[You]: about hostel
+
+[Bot]: 🏠 Separate hostels for boys and girls with Wi-Fi, mess, and 24/7 security.
+
+[You]: i am sad
+
+[Bot]: Detected Emotion: Sad 😢
+
+[You]: about placements
+
+[Bot]: 💼 92% placement rate with top recruiters like TCS, Infosys, Wipro, and Zoho.
+

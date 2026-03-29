@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement & Career - Vel Tech</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/attendance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-graduation-cap"></i> <span>Vel Tech High Tech</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/"><i class="fas fa-comment-dots"></i> Chatbot</a></li>
+            <li><a href="/student_view"><i class="fas fa-user-circle"></i> Profile</a></li>
+            <li><a href="/placement" class="active"><i class="fas fa-briefcase"></i> Placements</a></li>
+            <li><button id="theme-toggle" title="Toggle Light/Dark Mode" style="background:none; border:none; color:var(--text-light); cursor:pointer; font-size:1.2rem; padding: 5px; margin-left: 10px;"><i class="fas fa-moon"></i></button></li>
+        </ul>
+    </nav>
+
+    <div class="attendance-container animate-in" style="max-width: 1000px;">
+        <h1><i class="fas fa-briefcase"></i> Placement & Career AI</h1>
+        <p class="subtitle">Prepare for your dream job with AI Resume Analysis and Mock Interviews.</p>
+
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
+            <!-- AI Resume Analyzer -->
+            <div style="flex: 1; min-width: 320px; background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; border: 1px solid var(--glass-border);">
+                <h3><i class="fas fa-file-contract"></i> AI Resume Analyzer</h3>
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 20px;">Upload your resume to get an instant ATS score, keyword checks, and AI-driven revisions.</p>
+                
+                <div class="form-group">
+                    <input type="file" id="resume-file" accept=".pdf,.doc,.docx" class="form-input" style="padding: 10px;">
+                </div>
+                <button onclick="analyzeResume()" class="action-btn" id="analyze-btn" style="background: var(--primary-gradient);">
+                    <i class="fas fa-robot"></i> Scan via ATS AI
+                </button>
+
+                <div id="ai-result" style="display: none; margin-top: 20px; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 16px; font-size: 0.9rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">
+                        <strong><i class="fas fa-chart-line"></i> Total ATS Score:</strong>
+                        <span id="ats-score" style="color:var(--primary); font-weight:800; font-size:1.5rem;">0</span>
+                    </div>
+                    <p style="margin-top: 15px;"><strong><i class="fas fa-search-plus"></i> Detected Skills:</strong> <br><span id="det-skills" style="color: #4ade80;"></span></p>
+                    <p style="margin-top: 10px;"><strong><i class="fas fa-exclamation-triangle"></i> Suggested Additions:</strong> <br><span id="sug-skills" style="color: #f87171;"></span></p>
+                    <div style="margin-top: 20px; padding: 12px; border-left: 4px solid #f59e0b; background: rgba(245, 158, 11, 0.1); border-radius: 0 8px 8px 0;">
+                        <i class="fas fa-lightbulb" style="color: #f59e0b;"></i> <span id="tips" style="font-style: italic; line-height: 1.5;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Mock Interview -->
+            <div style="flex: 1; min-width: 320px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px; border: 1px solid var(--glass-border);">
+                <h3><i class="fas fa-user-tie"></i> Voice Mock Interviewer</h3>
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 20px;">Generate realistic industry questions based on your targeted tech role.</p>
+                
+                <div class="form-group">
+                    <select id="role-select" class="form-input">
+                        <option>Software Engineer</option>
+                        <option>Data Scientist</option>
+                        <option>Cybersecurity</option>
+                        <option>General</option>
+                    </select>
+                </div>
+                <button onclick="getQuestion()" class="action-btn" style="background: #059669; width: auto; padding: 10px 25px;">
+                    <i class="fas fa-sync-alt"></i> Generate AI Question
+                </button>
+
+                <div id="interview-question" class="animate-in" style="margin-top: 25px; background: rgba(255,255,255,0.05); padding: 25px; border-radius: 16px; display: none;">
+                    <span id="q-type" style="background: var(--accent); color: white; padding: 4px 10px; border-radius: 6px; font-size:0.75rem; text-transform: uppercase;"></span>
+                    <h3 id="q-text" style="margin-top: 18px; font-weight: 500; font-size: 1.2rem; line-height: 1.6; color: var(--text-light);"></h3>
+                    
+                    <button class="action-btn" style="background: rgba(255,255,255,0.1); border: 2px dashed var(--primary); margin-top: 25px;" onclick="simulateVoice()" id="ans-btn">
+                        <i class="fas fa-microphone"></i> Answer using Voice
+                    </button>
+                    <p id="listen-status" style="display:none; color:#f43f5e; font-size: 0.85rem; margin-top: 10px; text-align:center;"><i class="fas fa-circle" style="animation: pulse 1s infinite;"></i> Listening...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme mapping if they came from index
+        const currentTheme = localStorage.getItem("theme");
+        if (currentTheme === "light") {
+            document.documentElement.classList.add("light-mode");
+            document.body.classList.add("light-mode");
+        }
+        document.getElementById("theme-toggle")?.addEventListener("click", () => {
+            document.documentElement.classList.toggle("light-mode");
+            document.body.classList.toggle("light-mode");
+            localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
+        });
+
+        async function analyzeResume() {
+            const fileInput = document.getElementById('resume-file');
+            const btn = document.getElementById('analyze-btn');
+            
+            if (!fileInput.files.length) {
+                alert("Please select a PDF/DOCX resume file to scan.");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            document.getElementById('ai-result').style.display = 'none';
+
+            try {
+                const res = await fetch('/analyze_resume', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    document.getElementById('ats-score').innerText = data.analysis.ats_score + "/100";
+                    document.getElementById('det-skills').innerText = data.analysis.detected_skills.join(" • ");
+                    document.getElementById('sug-skills').innerText = data.analysis.suggested_additions.join(" • ");
+                    document.getElementById('tips').innerText = data.analysis.tips;
+                    document.getElementById('ai-result').style.display = 'block';
+                } else {
+                    alert(data.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred during AI parsing. Ensure the backend is active.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-robot"></i> Scan via ATS AI';
+            }
+        }
+
+        async function getQuestion() {
+            const role = document.getElementById('role-select').value;
+            const card = document.getElementById('interview-question');
+            const typeSpan = document.getElementById('q-type');
+            const textH3 = document.getElementById('q-text');
+
+            card.style.display = 'none';
+
+            try {
+                const res = await fetch(`/get_interview_question?role=${role}`);
+                const data = await res.json();
+                
+                typeSpan.innerText = data.type + " Phase";
+                textH3.innerText = `"${data.question}"`;
+                
+                card.style.display = 'block';
+                card.classList.remove('animate-in');
+                void card.offsetWidth; // trigger reflow
+                card.classList.add('animate-in');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function simulateVoice() {
+            const status = document.getElementById('listen-status');
+            const btn = document.getElementById('ans-btn');
+            status.style.display = 'block';
+            btn.disabled = true;
+            
+            // Simulating Voice Recognition API which normally takes 3 seconds before evaluating
+            setTimeout(() => {
+                status.style.display = 'none';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-check-circle" style="color:#4ade80;"></i> AI Feedback: Great Answer!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-microphone"></i> Answer using Voice';
+                }, 3000);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion & AI Support - Vel Tech</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/attendance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .mood-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid var(--glass-border);
+        }
+        .mood-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.1); border-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-graduation-cap"></i> <span>Vel Tech High Tech</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/"><i class="fas fa-comment-dots"></i> Chatbot</a></li>
+            <li><a href="/support" class="active"><i class="fas fa-heartbeat"></i> Support AI</a></li>
+        </ul>
+    </nav>
+
+    <div class="attendance-container animate-in">
+        <h1><i class="fas fa-brain"></i> Emotion & Support AI</h1>
+        <p class="subtitle">How are you feeling today? Our AI is here to support your mental wellbeing.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 30px;">
+            <div class="mood-card" onclick="setMood('Happy')"><h1>😄</h1><p>Happy</p></div>
+            <div class="mood-card" onclick="setMood('Stressed')"><h1>😟</h1><p>Stressed</p></div>
+            <div class="mood-card" onclick="setMood('Sad')"><h1>😢</h1><p>Sad</p></div>
+            <div class="mood-card" onclick="setMood('Confused')"><h1>😕</h1><p>Confused</p></div>
+        </div>
+
+        <div id="support-advice" class="stat-card animate-in" style="margin-top: 30px; display: none; background: var(--primary-gradient); color: white;">
+            <h3 id="mood-title">AI Advice</h3>
+            <p id="advice-text" style="font-size: 1.1rem; line-height: 1.6;"></p>
+        </div>
+    </div>
+
+    <script>
+        const ADVICE = {
+            'Happy': "That's wonderful! Keep spreading the positivity. Why not share your energy with a peer today?",
+            'Stressed': "Take a deep breath. Exams or assignments can be tough, but you've managed before. Take a 15-min walk!",
+            'Sad': "It's okay to feel down. Remember, the college counselling cell is available 24/7. You are not alone.",
+            'Confused': "Academic doubts are common! Try the 'Materials' section or reach out to your faculty mentor."
+        };
+
+        function setMood(mood) {
+            const card = document.getElementById('support-advice');
+            document.getElementById('mood-title').innerText = `Support for ${mood} Vibes`;
+            document.getElementById('advice-text').innerText = ADVICE[mood];
+            card.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
